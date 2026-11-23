@@ -24,10 +24,10 @@ A workflow does not start itself. Something has to launch it. It can be any type
 ## Start one from an integration
 
 1. In the trigger artifact flow design, click **+**.
-2. In the node panel, under **Workflow**, click **Run Workflow**. The panel lists the workflows in the project; click the one to start.
+2. In the node panel, under **Workflow**, click **Run Workflow**. The form opens.
 
    <ThemedImage
-       alt="The node panel with Run Workflow and Send Data Event under the Workflow group"
+       alt="The node panel with Run Workflow, Run with ID, and Send Data Event under the Workflow group"
        sources={{
            light: useBaseUrl('/img/workflows/develop/start-workflow/run-workflow-node.png'),
            dark: useBaseUrl('/img/workflows/develop/start-workflow/run-workflow-node.png'),
@@ -38,7 +38,7 @@ A workflow does not start itself. Something has to launch it. It can be any type
 
    | Field | Required | Description |
    |---|---|---|
-   | **Workflow** | Yes | The workflow to start. It is preselected with the one you clicked, and can be changed here. |
+   | **Workflow** | Yes | The workflow to start. When the project has only one workflow, it is already selected. |
    | **Input** | Yes | The data the workflow starts with. It must match the workflow's [input type](create.md). Pick the request payload from **Inputs** in the value helper. |
    | **Workflow ID Variable Name** | Yes | The variable that receives the ID of the started run. |
 
@@ -53,6 +53,39 @@ A workflow does not start itself. Something has to launch it. It can be any type
 />
 
 The step is drawn with an arrow across to the workflow it starts, so an entry point shows at a glance which process it kicks off. Click that marker to open the workflow itself.
+
+## Start a run under your own ID
+
+**Run Workflow** gives each run a new, generated ID. To start the run under an ID you choose instead, such as the order number, use **Run with ID**. The ID then doubles as the key that ties the run to your own record, and a retried request can be told to join the run it already started rather than start a second one.
+
+1. In the trigger artifact flow design, click **+**.
+2. In the node panel, under **Workflow**, click **Run with ID**.
+3. Fill in the form:
+
+   | Field | Required | Description |
+   |---|---|---|
+   | **Workflow** | Yes | The workflow to start. When the project has only one workflow, it is already selected. |
+   | **Instance ID** | Yes | The ID to start the run under. It must not be blank, be longer than 255 bytes, or start with `humantask-`, `reviewactivity-`, `childwf-`, or `childagent-`. |
+   | **Input** | Yes | The data the workflow starts with, as for **Run Workflow**. |
+   | **If Running** | No | What happens when a run with this ID is still running. **FAIL** (the default) refuses the start with an error. **USE_EXISTING** returns the running run's ID and leaves that run as it is; the new input is not delivered. |
+   | **If Closed** | No | What happens when a run with this ID has already finished. **ALLOW_DUPLICATE** (the default) starts a new run. **ALLOW_DUPLICATE_FAILED_ONLY** starts one only if the earlier run failed, was cancelled, was terminated, or timed out. **REJECT_DUPLICATE** refuses the start while the engine still keeps the finished run. |
+   | **Workflow ID Variable Name** | Yes | The variable that receives the ID, the same one you passed in. |
+
+   **If Running** and **If Closed** are under **Advanced Configurations**.
+
+   <ThemedImage
+       alt="The Run with ID form starting shipmentWorkflow under the instance ID shipment-1001 with the request payload"
+       sources={{
+           light: useBaseUrl('/img/workflows/develop/start-workflow/run-with-id-form.png'),
+           dark: useBaseUrl('/img/workflows/develop/start-workflow/run-with-id-form.png'),
+       }}
+   />
+
+4. Click **Save**.
+
+:::note
+**REJECT_DUPLICATE** only holds while the engine retains the finished run, which is a limited time. It is not a lasting guard against handling the same business key twice; keep that check in your own data.
+:::
 
 ## Starting returns immediately
 

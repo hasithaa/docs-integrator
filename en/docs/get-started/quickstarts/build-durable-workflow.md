@@ -267,10 +267,9 @@ A workflow does not start itself. It is launched from an entry point such as a s
 5. In **New Resource Configuration**, set **Resource Path** to `.`.
 6. Click **+ Define Payload**, open the **Browse Existing Types** tab, click `OrderInfo` under the current integration, and click **Save**.
 7. Click **Save** to create the resource. Its own diagram opens.
-8. Click **+**, then under **Workflow**, click **Run Workflow**.
-9. Select the `orderWorkflow` under **Current Integration**.
-10. Under **Input**, switch from **Record** to **Expression** and set **Input** to the request payload. Leave **Workflow ID Variable Name** as `workflowId`, then click **Save**.
-11. Click **+** below the **Run Workflow** node, then click **Return** under **Control**. In the **Expression** field, select **Variables**, then select `workflowId`, and click **Save**.
+8. Click **+**, then under **Workflow**, click **Run Workflow**. The form opens with `orderWorkflow`, the project's only workflow, already selected.
+9. Under **Input**, switch from **Record** to **Expression** and set **Input** to the request payload. Leave **Workflow ID Variable Name** as `workflowId`, then click **Save**.
+10. Click **+** below the **Run Workflow** node, then click **Return** under **Control**. In the **Expression** field, select **Variables**, then select `workflowId`, and click **Save**.
 
 The resource now starts a run for every order it receives and answers with that run's workflow ID.
 
